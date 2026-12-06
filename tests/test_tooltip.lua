@@ -104,6 +104,31 @@ assert_eq(wand.lines[2], "Cannot be disenchanted", "wand shows cannot-disenchant
 Tooltip:AppendForItem(wand, 11287)
 assert_eq(#wand.lines, 2, "non-DE notice dedupes")
 
+-- Given Forever wands with unknown IDs, when GetItemInfo returns the name, then the notice is shown.
+local wandNames = {
+  "Novice's Practice Wand", "Lesser Magic Wand", "Greater Magic Wand", "Lesser Mystic Wand",
+  "Greater Mystic Wand", "Twisted Nether Wand", "Dreambough Wand", "Lesser Eternal Wand",
+  "Greater Eternal Wand", "Brilliant Wand", "Torch of Light",
+}
+local namesById = {}
+for i, n in ipairs(wandNames) do
+  namesById[900000 + i] = n
+end
+namesById[900100] = "Fire Wand"
+GetItemInfo = function(id)
+  return namesById[id]
+end
+for id, n in pairs(namesById) do
+  local t = NewMockTooltip()
+  Tooltip:AppendForItem(t, id)
+  if n == "Fire Wand" then
+    assert_true(not Materials:IsNotDisenchantable(id), "loot wand is not blacklisted by name")
+  else
+    assert_eq(t.lines[2], "Cannot be disenchanted", n .. " detected by name")
+  end
+end
+GetItemInfo = nil
+
 if failures > 0 then
   print(string.format("%d failure(s)", failures))
   os.exit(1)
