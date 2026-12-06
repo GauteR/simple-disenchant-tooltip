@@ -20,16 +20,53 @@ local WEAPON_EQUIP = {
   INVTYPE_HOLDABLE = true,
 }
 
--- Gear that looks disenchantable by quality/type but is not (e.g. wands made by Enchanting).
+-- Gear that looks disenchantable by quality/type but is not (wands made by Enchanting).
+-- Forever item IDs differ from Classic for several wands, so names are the primary guard.
 local NOT_DISENCHANTABLE = {
   [11287] = true, -- Lesser Magic Wand
   [11288] = true, -- Greater Magic Wand
   [11289] = true, -- Lesser Mystic Wand
-  [11290] = true, -- Greater Mystic Wand
+  [11290] = true, -- Greater Mystic Wand (Classic ID)
+  [217287] = true, -- Greater Mystic Wand
+  [247789] = true, -- Novice's Practice Wand
+  [249144] = true, -- Twisted Nether Wand
+  [249234] = true, -- Dreambough Wand
+  [249232] = true, -- Lesser Eternal Wand
+  [249237] = true, -- Greater Eternal Wand
+  [249385] = true, -- Brilliant Wand
+  [279246] = true, -- Torch of Light
+}
+
+-- enUS item names (English client only).
+local NOT_DISENCHANTABLE_NAMES = {
+  ["Novice's Practice Wand"] = true,
+  ["Lesser Magic Wand"] = true,
+  ["Greater Magic Wand"] = true,
+  ["Lesser Mystic Wand"] = true,
+  ["Greater Mystic Wand"] = true,
+  ["Twisted Nether Wand"] = true,
+  ["Dreambough Wand"] = true,
+  ["Lesser Eternal Wand"] = true,
+  ["Greater Eternal Wand"] = true,
+  ["Brilliant Wand"] = true,
+  ["Torch of Light"] = true,
 }
 
 function Materials:IsNotDisenchantable(itemId)
-  return type(itemId) == "number" and NOT_DISENCHANTABLE[itemId] == true
+  if type(itemId) ~= "number" then
+    return false
+  end
+  if NOT_DISENCHANTABLE[itemId] == true then
+    return true
+  end
+  local name
+  if GetItemInfo then
+    name = GetItemInfo(itemId)
+  end
+  if not name and C_Item and C_Item.GetItemInfo then
+    name = C_Item.GetItemInfo(itemId)
+  end
+  return type(name) == "string" and NOT_DISENCHANTABLE_NAMES[name] == true
 end
 
 function Materials:GetEntry(itemId)
