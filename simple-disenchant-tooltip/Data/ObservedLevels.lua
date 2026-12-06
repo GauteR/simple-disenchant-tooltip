@@ -5,16 +5,19 @@ SimpleDisenchantTooltip = SimpleDisenchantTooltip or {}
 SimpleDisenchantTooltip.ObservedLevels = {
   [10938] = {
     UNCOMMON = { ARMOR = { 5, 15 }, WEAPON = { 5, 15 } },
+    RARE = { ANY = { 5, 15 } },
   },
   [10939] = {
     UNCOMMON = { ARMOR = { 16, 20 }, WEAPON = { 16, 30 } },
+    RARE = { ANY = { 16, 20 } },
   },
   [10940] = {
     UNCOMMON = { ARMOR = { 5, 25 }, WEAPON = { 5, 25 } },
+    RARE = { ANY = { 5, 20 } },
   },
   [10978] = {
     UNCOMMON = { ARMOR = { 16, 25 }, WEAPON = { 16, 25 } },
-    RARE = { ANY = { 5, 25 } },
+    RARE = { ANY = { 16, 25 } },
   },
   [10998] = {
     UNCOMMON = { ARMOR = { 21, 25 } },
