@@ -43,7 +43,7 @@ Edit [`simple-disenchant-tooltip/Config.lua`](simple-disenchant-tooltip/Config.l
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `ENABLED` | `true` | Master flag. `false` disables slash, tooltips, and Options actions. |
+| `ENABLED` | `true` | Master flag. `false` disables slash and tooltips. |
 | `MATERIAL_SOURCES` | `true` | Material hover: top two DE sources. |
 | `ITEM_OUTCOMES` | `true` | Gear hover: all expected DE outcomes. |
 | `OUTCOME_LEVEL_FALLBACK` | `true` | Clamp out-of-range item level to nearest Vanilla DE band (Forever low/high gear). |
