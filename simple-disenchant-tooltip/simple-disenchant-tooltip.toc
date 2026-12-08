@@ -17,4 +17,3 @@ Data/Materials.lua
 Pricing.lua
 Core.lua
 Tooltip.lua
-UI/Options.lua

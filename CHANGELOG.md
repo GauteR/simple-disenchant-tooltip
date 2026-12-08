@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Options page (About panel). The addon has no settings; configuration stays in `Config.lua`.
+
 ### Fixed
 
 - Show 'Cannot be disenchanted' for all Enchanting-crafted wands in Forever (matched by item name and Forever item IDs), including Lesser/Greater Mystic Wand.

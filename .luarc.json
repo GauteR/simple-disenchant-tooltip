@@ -34,11 +34,6 @@
       "GetItemInfo",
       "C_Item",
       "_G",
-      "GameFontHighlight",
-      "GameFontNormalLarge",
-      "Settings",
-      "C_AddOns",
-      "GetAddOnMetadata",
       "Auctionator",
       "TSM_API"
     ]

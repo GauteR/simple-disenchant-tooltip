@@ -2,7 +2,7 @@
 SimpleDisenchantTooltip = SimpleDisenchantTooltip or {}
 
 SimpleDisenchantTooltip.Config = {
-  -- Set to false to disable slash command, Options actions, and tooltip lines.
+  -- Set to false to disable slash command and tooltip lines.
   ENABLED = true,
   -- Material hover: top two DE sources (chance-colored).
   MATERIAL_SOURCES = true,
@@ -24,7 +24,7 @@ SimpleDisenchantTooltip.Config = {
   CHANCE_GREEN = 75,
   CHANCE_YELLOW = 35,
   ADDON_NAME = "Simple Disenchant Tooltip",
-  -- Shown in Options when TOC ## Version: @project-version@ is not packaged yet.
+  -- Read by the release and publish-local scripts (git tag, TOC version substitution); not used at runtime.
   VERSION = "1.2.2",
   SLASH_COMMAND = "/sdt",
 }

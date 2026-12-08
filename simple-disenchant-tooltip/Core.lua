@@ -1,4 +1,4 @@
--- Addon bootstrap: slash command and tooltip/options init.
+-- Addon bootstrap: slash command and tooltip init.
 SimpleDisenchantTooltip = SimpleDisenchantTooltip or {}
 
 local function Print(message)
@@ -38,10 +38,6 @@ eventFrame:SetScript("OnEvent", function(_, event)
 
   if SimpleDisenchantTooltip.Tooltip and SimpleDisenchantTooltip.Tooltip.Initialize then
     SimpleDisenchantTooltip.Tooltip:Initialize()
-  end
-
-  if SimpleDisenchantTooltip.Options and SimpleDisenchantTooltip.Options.Initialize then
-    SimpleDisenchantTooltip.Options:Initialize()
   end
 
   --Print(SimpleDisenchantTooltip:T("CHAT_LOADED"))
