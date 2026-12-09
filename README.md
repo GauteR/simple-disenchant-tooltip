@@ -60,6 +60,7 @@ After changing config or data files, reload with `/reload`.
 | Doc | Contents |
 | --- | --- |
 | [`docs/DISENCHANT.md`](docs/DISENCHANT.md) | Data source, tooltip behaviour, Forever notes |
+| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Addon-specific terms (sources, outcomes, pricing, config, tests) |
 | [`docs/RELEASE.md`](docs/RELEASE.md) | Local packager / GitHub Release (`gh`) / CurseForge–Wago |
 | [`CHANGELOG.md`](CHANGELOG.md) | Keep a Changelog (CurseForge webhook + release notes) |
 | [`docs/CURSEFORGE.md`](docs/CURSEFORGE.md) | User-facing CurseForge / Wago description |
