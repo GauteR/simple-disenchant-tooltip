@@ -15,6 +15,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Show 'Cannot be disenchanted' for all Enchanting-crafted wands in Forever (matched by item name and Forever item IDs), including Lesser/Greater Mystic Wand.
 
+## [1.3.0] - 2026-12-09
+
+### Changed
+
+- bump v1.3.0
+- add PR skill
+- synced skills and rules
+- add GLOSSARY.md
+- Remove Options page (#30)
+- Create test.yml
+
 ## [1.2.2] - 2026-12-06
 
 ### Changed
