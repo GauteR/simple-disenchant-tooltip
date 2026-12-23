@@ -1,101 +1,105 @@
 # Simple Disenchant Tooltip
 
-Tooltip helper for **World of Warcraft: Forever** that shows disenchant sources and expected outcomes.
+Adds disenchanting info to item tooltips in **World of Warcraft: Forever**. Hover a piece of gear to see what it will likely break into. Hover an enchanting material to see which gear drops it.
 
-Hover materials to see the top farm sources, or hover gear to see all expected disenchant results (optionally with TSM or Auctionator prices).
+## What it does
 
-| | |
-| --- | --- |
-| Interface | `16001` (Forever / build line 1.60.x) |
-| Slash command | `/sdt` |
-| Language | English (UI and docs) |
-| Optional deps | TradeSkillMaster (preferred), Auctionator (outcome prices) |
-| Version | From git tag via `@project-version@` in TOC (see [`docs/RELEASE.md`](docs/RELEASE.md)) |
-
-## Features
-
-- Material tooltips: top two disenchant farm sources (chance-colored)
-- Gear tooltips: all expected DE outcomes (chance-colored)
-- Optional TSM (`DBMarket`) then Auctionator pricing on outcomes + Disenchant value line
-- Pure Lua unit tests for materials and pricing helpers
-- Minimal memory footprint
+- **Enchanting materials** (Strange Dust up to Nexus Crystal): you see the two best kinds of gear to disenchant for that material, with their item-level range.
+- **Gear**: you see every material the item can give, sorted from most to least likely.
+- **Colours show the odds**: green is likely, yellow is possible, grey is rare. The tooltip shows no percentages.
+- **Disenchant value**: if you run TradeSkillMaster or Auctionator, a **Disenchant** line shows the expected auction value of the most likely result. TSM is asked first, then Auctionator. The other result lines are not priced.
+- **Forever data**: items people have actually disenchanted in Forever are used first. Other items fall back to the classic item-level tables. Gear outside those tables uses the nearest level band.
+- **Wands made by Enchanters** show "Cannot be disenchanted".
 
 ## Install
 
-1. Copy the `simple-disenchant-tooltip` folder into your Forever AddOns directory, for example:
+1. Copy the `simple-disenchant-tooltip` folder into your Forever AddOns folder, for example `World of Warcraft\_forever_\Interface\AddOns\simple-disenchant-tooltip`.
+2. Restart the game, or log out and back in. After later updates, `/reload` is enough.
+3. Enable **Simple Disenchant Tooltip** in the character addon list if it is off.
 
-   `World of Warcraft\_forever_\Interface\AddOns\simple-disenchant-tooltip`
+Optional: **TradeSkillMaster** or **Auctionator** for the Disenchant value. Without them you still get all the other lines.
 
-2. Restart the client, or log out and back in.
-3. Enable **Simple Disenchant Tooltip** on the character addon list if it is disabled.
-4. Type `/sdt` in chat for status.
+## Using it
 
-## Usage
+Just hover items. There is nothing to open.
 
-- Hover a enchanting material (Strange Dust → Nexus Crystal) to see the two best item sources.
-- Hover disenchantable gear to see every expected outcome line.
-- With TradeSkillMaster or Auctionator and known AH prices, a **Disenchant** value appears when prices exist (TSM first).
-- Line color by drop chance: green ≥75, yellow ≥35, gray otherwise.
-
-## Configuration
-
-Edit [`simple-disenchant-tooltip/Config.lua`](simple-disenchant-tooltip/Config.lua):
-
-| Setting | Default | Meaning |
-| --- | --- | --- |
-| `ENABLED` | `true` | Master flag. `false` disables slash and tooltips. |
-| `MATERIAL_SOURCES` | `true` | Material hover: top two DE sources. |
-| `ITEM_OUTCOMES` | `true` | Gear hover: all expected DE outcomes. |
-| `OUTCOME_LEVEL_FALLBACK` | `true` | Clamp out-of-range item level to nearest Vanilla DE band (Forever low/high gear). |
-| `OUTCOME_PRICES` | `true` | Append expected AH value when TSM or Auctionator has a price. |
-| `TSM_PRICE_SOURCE` | `"DBMarket"` | TSM custom price key used for material unit prices. |
-| `CHANCE_GREEN` | `75` | Chance threshold for green line color. |
-| `CHANCE_YELLOW` | `35` | Chance threshold for yellow line color. |
-| `SLASH_COMMAND` | `"/sdt"` | Documented slash command. |
-
-After changing config or data files, reload with `/reload`.
-
-## Documentation
-
-| Doc | Contents |
+| Command | What it does |
 | --- | --- |
-| [`docs/DISENCHANT.md`](docs/DISENCHANT.md) | Data source, tooltip behaviour, Forever notes |
-| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Addon-specific terms (sources, outcomes, pricing, config, tests) |
-| [`docs/RELEASE.md`](docs/RELEASE.md) | Local packager / GitHub Release (`gh`) / CurseForge–Wago |
-| [`CHANGELOG.md`](CHANGELOG.md) | Keep a Changelog (CurseForge webhook + release notes) |
-| [`docs/CURSEFORGE.md`](docs/CURSEFORGE.md) | User-facing CurseForge / Wago description |
+| `/sdt` | Prints whether the tooltips are on. |
 
-## Local Forever install (dev)
+There is no Options panel; it was removed in 1.3.0. Settings live in `Config.lua` (below).
 
-```powershell
-.\scripts\publish-local.ps1
+## Settings
+
+Edit `simple-disenchant-tooltip/Config.lua`, then `/reload`. The addon saves nothing between sessions.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `ENABLED` | `true` | Master switch. `false` turns off the tooltips and `/sdt`. |
+| `MATERIAL_SOURCES` | `true` | Show the two best gear sources when you hover a material. |
+| `ITEM_OUTCOMES` | `true` | Show the expected materials when you hover gear. |
+| `OUTCOME_LEVEL_FALLBACK` | `true` | Use the nearest level band for gear outside the classic tables. |
+| `OBSERVED_ITEMS` | `true` | Use in-game Forever observations for known items before the level bands. |
+| `OBSERVED_LEVELS` | `true` | Use Forever item-level ranges on material tooltips. |
+| `OBSERVED_CHANCES` | `{ 75, 35, 10 }` | Chances given to the first, second and third result of an observed item. |
+| `OUTCOME_PRICES` | `true` | Show the Disenchant value line when a price is known. |
+| `TSM_PRICE_SOURCE` | `"DBMarket"` | TSM price source used for material prices. |
+| `CHANCE_GREEN` | `75` | Chance (%) at or above which a line is green. |
+| `CHANCE_YELLOW` | `35` | Chance (%) at or above which a line is yellow. |
+| `ADDON_NAME` | `"Simple Disenchant Tooltip"` | Name the addon gives Auctionator when it asks for prices. |
+| `SLASH_COMMAND` | `"/sdt"` | The slash command to register. |
+
+`VERSION` is used by the release and publish scripts, not by the game. The packaged TOC gets its version from `@project-version@`.
+
+## Development
+
+### Tests
+
+You need `lua` on your PATH. From the repo root:
+
+```bash
+for f in tests/test_*.lua; do lua "$f"; done
 ```
+
+There are eight test files: `test_materials`, `test_observed`, `test_observed_levels`, `test_observed_levels_update`, `test_pricing`, `test_tooltip`, `test_release_meta` and `test_changelog_meta`.
+
+### Install locally
 
 ```bash
 ./scripts/publish-local.sh
 ```
 
-Then `/reload` in-game.
-
-## Release (local)
-
 ```powershell
-.\scripts\release.ps1 -DryRun
+.\scripts\publish-local.ps1
 ```
+
+This copies the addon into your Forever AddOns folder. Override the target with `--destination` / `-Destination`, the `SIMPLE_DISENCHANT_TOOLTIP_FOREVER_ADDONS` environment variable, or `scripts/forever-addons.path`. Then `/reload` in game.
+
+### Updating the Forever data
+
+The observed level ranges come from BootyBayBroker and are refreshed with `scripts/update-observed-levels.sh` / `.ps1`. See [`docs/DISENCHANT.md`](docs/DISENCHANT.md) for the steps.
+
+### Release
 
 ```bash
 ./scripts/release.sh --dry-run
 ```
 
+```powershell
+.\scripts\release.ps1 -DryRun
+```
+
 See [`docs/RELEASE.md`](docs/RELEASE.md).
 
-## Tests
+### Docs
 
-```bash
-lua tests/test_materials.lua
-lua tests/test_pricing.lua
-lua tests/test_tooltip.lua
-```
+| Doc | Contents |
+| --- | --- |
+| [`docs/DISENCHANT.md`](docs/DISENCHANT.md) | Data sources, tooltip behaviour, observed-data updater |
+| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Addon-specific terms |
+| [`docs/RELEASE.md`](docs/RELEASE.md) | Packaging and release to CurseForge / GitHub |
+| [`docs/CURSEFORGE.md`](docs/CURSEFORGE.md) | Store description for CurseForge / Wago |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release history |
 
 ## License
 
