@@ -5,6 +5,7 @@ local root = arg[0]:match("^(.*)[/\\]") or "."
 local addonRoot = root .. "/../simple-disenchant-tooltip"
 
 dofile(addonRoot .. "/Config.lua")
+dofile(addonRoot .. "/Colors.lua")
 dofile(addonRoot .. "/Locale/enUS.lua")
 dofile(addonRoot .. "/Data/Tables.lua")
 dofile(addonRoot .. "/Data/ObservedItems.lua")

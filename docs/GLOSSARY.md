@@ -18,6 +18,7 @@ Terms specific to this addon (`simple-disenchant-tooltip/`). Scope: **World of W
 | **Merged source group** | Sources of one material grouped by quality + type; level range is the union, chance is the maximum. `Materials:GetTopSources()` returns the top N (default 2). |
 | **Quality key** | Internal string `UNCOMMON`, `RARE` or `EPIC`. `Materials:QualityKey()` maps API quality 2/3/4 to it. |
 | **Type key** | `ARMOR`, `WEAPON` or `ANY`. `ANY` is used for Rare and Epic tables, which do not split by type. |
+| **Colour role** | Semantic name (`HIGH`, `MEDIUM`, `LOW`, `MUTED`, `TOTAL_LABEL`, ...) in `Colors.lua`. Resolves from a Blazon colour token when Blazon is installed, else a literal RGB fallback. |
 | **WEAPON classification** | `Materials:ClassifyItemType()` treats equip locations in `WEAPON_EQUIP` as `WEAPON`, including shields, off-hands, held-in-off-hand, ranged and thrown. |
 | **Rank** | Position of an outcome in its band (1 primary, 2 secondary, 3 shard). Used for observed chances. |
 | **Primary / secondary / shard** | The three outcome roles in uncommon bands. Armor is dust-primary, weapons are essence-primary. |

@@ -3,7 +3,9 @@ SimpleDisenchantTooltip = SimpleDisenchantTooltip or {}
 
 local function Print(message)
   if DEFAULT_CHAT_FRAME then
-    local prefix = (SimpleDisenchantTooltip.L and SimpleDisenchantTooltip.L.CHAT_PREFIX) or "|cff33ff99Simple Disenchant Tooltip|r: "
+    local Colors = SimpleDisenchantTooltip.Colors
+    local name = (SimpleDisenchantTooltip.L and SimpleDisenchantTooltip.L.ADDON_NAME) or "Simple Disenchant Tooltip"
+    local prefix = "|cff" .. (Colors and Colors:Hex("CHAT_PREFIX") or "33ff99") .. name .. "|r: "
     DEFAULT_CHAT_FRAME:AddMessage(prefix .. message)
   end
 end

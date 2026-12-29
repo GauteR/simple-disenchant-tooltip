@@ -23,6 +23,8 @@ SimpleDisenchantTooltip.Config = {
   -- Tooltip line colors by drop chance: green / yellow / gray.
   CHANCE_GREEN = 75,
   CHANCE_YELLOW = 35,
+  -- Resolve tooltip/chat colours from the optional Blazon addon when installed (fallback: literal RGB).
+  USE_BLAZON_COLORS = true,
   ADDON_NAME = "Simple Disenchant Tooltip",
   -- Read by the release and publish-local scripts (git tag, TOC version substitution); not used at runtime.
   VERSION = "1.3.1",

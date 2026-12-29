@@ -213,16 +213,17 @@ function Materials:ChanceColor(chance)
   local Config = SimpleDisenchantTooltip.Config or {}
   local greenAt = Config.CHANCE_GREEN or 75
   local yellowAt = Config.CHANCE_YELLOW or 35
+  local Colors = SimpleDisenchantTooltip.Colors
   if type(chance) ~= "number" then
-    return 0.5, 0.5, 0.5
+    return Colors:Get("UNKNOWN")
   end
   if chance >= greenAt then
-    return 0.12, 1.0, 0.12
+    return Colors:Get("HIGH")
   end
   if chance >= yellowAt then
-    return 1.0, 0.82, 0.0
+    return Colors:Get("MEDIUM")
   end
-  return 0.55, 0.55, 0.55
+  return Colors:Get("LOW")
 end
 
 -- Replace a merged source group's Vanilla level range with the range this material was
