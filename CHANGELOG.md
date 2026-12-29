@@ -19,6 +19,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Show 'Cannot be disenchanted' for all Enchanting-crafted wands in Forever (matched by item name and Forever item IDs), including Lesser/Greater Mystic Wand.
 
+## [1.4.0] - 2026-12-29
+
+### Added
+
+- optional Blazon colour tokens for tooltip colours (v1.4.0) (#31)
+
+### Changed
+
+- update skills
+- sync agent skills and rules
+
 ## [1.3.1] - 2026-12-23
 
 ### Changed
