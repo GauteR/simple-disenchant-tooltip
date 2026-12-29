@@ -27,6 +27,6 @@ SimpleDisenchantTooltip.Config = {
   USE_BLAZON_COLORS = true,
   ADDON_NAME = "Simple Disenchant Tooltip",
   -- Read by the release and publish-local scripts (git tag, TOC version substitution); not used at runtime.
-  VERSION = "1.3.1",
+  VERSION = "1.4.0",
   SLASH_COMMAND = "/sdt",
 }
