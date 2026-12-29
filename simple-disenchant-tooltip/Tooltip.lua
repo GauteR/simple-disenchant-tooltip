@@ -150,8 +150,10 @@ function Tooltip:AppendOutcomes(tooltip, itemId)
   if Config.OUTCOME_PRICES == true and SimpleDisenchantTooltip.Pricing and tooltip.AddDoubleLine then
     local money = SimpleDisenchantTooltip.Pricing:FormatLikelyExpected(outcomes)
     if money then
-      local yr, yg, yb = 1, 0.82, 0
-      tooltip:AddDoubleLine(SimpleDisenchantTooltip:T("DISENCHANT_TOTAL"), money, yr, yg, yb, 1, 1, 1)
+      local Colors = SimpleDisenchantTooltip.Colors
+      local yr, yg, yb = Colors:Get("TOTAL_LABEL")
+      local wr, wg, wb = Colors:Get("TOTAL_VALUE")
+      tooltip:AddDoubleLine(SimpleDisenchantTooltip:T("DISENCHANT_TOTAL"), money, yr, yg, yb, wr, wg, wb)
     end
   end
   return true
@@ -174,7 +176,7 @@ function Tooltip:AppendForItem(tooltip, itemId)
     local Config = SimpleDisenchantTooltip.Config
     if Config and Config.ITEM_OUTCOMES == true and tooltip and tooltip.AddLine then
       tooltip:AddLine(" ")
-      tooltip:AddLine(SimpleDisenchantTooltip:T("CANNOT_DISENCHANT"), 0.55, 0.55, 0.55)
+      tooltip:AddLine(SimpleDisenchantTooltip:T("CANNOT_DISENCHANT"), SimpleDisenchantTooltip.Colors:Get("MUTED"))
       MarkAppended(tooltip, itemId)
     end
     return

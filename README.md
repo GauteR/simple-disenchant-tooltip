@@ -19,6 +19,8 @@ Adds disenchanting info to item tooltips in **World of Warcraft: Forever**. Hove
 
 Optional: **TradeSkillMaster** or **Auctionator** for the Disenchant value. Without them you still get all the other lines.
 
+Optional: **Blazon** (0.5.0 or newer) supplies the tooltip colours. Without it the addon uses its built-in colours.
+
 ## Using it
 
 Just hover items. There is nothing to open.
@@ -46,6 +48,7 @@ Edit `simple-disenchant-tooltip/Config.lua`, then `/reload`. The addon saves not
 | `TSM_PRICE_SOURCE` | `"DBMarket"` | TSM price source used for material prices. |
 | `CHANCE_GREEN` | `75` | Chance (%) at or above which a line is green. |
 | `CHANCE_YELLOW` | `35` | Chance (%) at or above which a line is yellow. |
+| `USE_BLAZON_COLORS` | `true` | Take tooltip and chat colours from Blazon when it is installed. |
 | `ADDON_NAME` | `"Simple Disenchant Tooltip"` | Name the addon gives Auctionator when it asks for prices. |
 | `SLASH_COMMAND` | `"/sdt"` | The slash command to register. |
 

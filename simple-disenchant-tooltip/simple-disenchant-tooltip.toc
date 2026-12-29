@@ -4,11 +4,12 @@
 ## Author: GauteR
 ## Version: @project-version@
 ## DefaultState: enabled
-## OptionalDeps: TradeSkillMaster, Auctionator
+## OptionalDeps: TradeSkillMaster, Auctionator, blazon
 ## IconTexture: Interface\Icons\INV_Enchant_DustStrange
 ## X-Curse-Project-ID: 1809310
 
 Config.lua
+Colors.lua
 Locale/enUS.lua
 Data/Tables.lua
 Data/ObservedItems.lua

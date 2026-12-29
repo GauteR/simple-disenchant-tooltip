@@ -4,7 +4,6 @@ local L = {}
 SimpleDisenchantTooltip.L = L
 
 L.ADDON_NAME = "Simple Disenchant Tooltip"
-L.CHAT_PREFIX = "|cff33ff99Simple Disenchant Tooltip|r: "
 
 L.CHAT_DISABLED = "Addon is disabled."
 L.CHAT_LOADED = "Loaded. /sdt for status."

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Optional Blazon colour tokens: tooltip and chat colours resolve from the Blazon addon when installed (`Config.USE_BLAZON_COLORS`), with the previous colours as fallback. Needs Blazon 0.5.0 or newer.
+
 ### Removed
 
 - Options page (About panel). The addon has no settings; configuration stays in `Config.lua`.
