@@ -8,13 +8,13 @@ SimpleDisenchantTooltip.Colors = Colors
 
 -- token: Blazon colour name; rgb: fallback in 0..1.
 local ROLES = {
-  HIGH = { token = "green-400", rgb = { 0.12, 1.0, 0.12 } },
-  MEDIUM = { token = "amber-400", rgb = { 1.0, 0.82, 0.0 } },
-  LOW = { token = "gray-400", rgb = { 0.55, 0.55, 0.55 } },
+  HIGH = { token = "item-uncommon", rgb = { 0.12, 1.0, 0.12 } },
+  MEDIUM = { token = "coin-gold", rgb = { 1.0, 0.82, 0.0 } },
+  LOW = { token = "item-poor", rgb = { 0.55, 0.55, 0.55 } },
   UNKNOWN = { token = "gray-500", rgb = { 0.5, 0.5, 0.5 } },
-  TOTAL_LABEL = { token = "amber-400", rgb = { 1.0, 0.82, 0.0 } },
+  TOTAL_LABEL = { token = "coin-gold", rgb = { 1.0, 0.82, 0.0 } },
   TOTAL_VALUE = { token = "white", rgb = { 1, 1, 1 } },
-  MUTED = { token = "gray-400", rgb = { 0.55, 0.55, 0.55 } },
+  MUTED = { token = "item-poor", rgb = { 0.55, 0.55, 0.55 } },
   CHAT_PREFIX = { token = "emerald-400", rgb = { 0.2, 1.0, 0.6 } },
 }
 

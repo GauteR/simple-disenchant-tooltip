@@ -33,7 +33,7 @@ assert_eq(select(1, Colors:Get("NOPE")), 1, "unknown role is white")
 local asked
 Blazon = { Tokens = { Color = function(name) asked = name; return { 0.25, 0.5, 0.75, 1 } end } }
 r, g, b = Colors:Get("HIGH")
-assert_eq(asked, "green-400", "HIGH asks token green-400")
+assert_eq(asked, "item-uncommon", "HIGH asks token item-uncommon")
 assert_eq(r == 0.25 and g == 0.5 and b == 0.75, true, "token RGB used")
 assert_eq(Colors:Hex("HIGH"), "4080bf", "hex derived from token")
 
